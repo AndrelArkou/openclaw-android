@@ -425,10 +425,7 @@ else
 fi
 
 # systemctl stub
-cat > "$PREFIX/bin/systemctl" << 'STUB'
-#!/bin/bash
-exit 0
-STUB
+printf '#!%s/bin/bash\nexit 0\n' "$PREFIX" > "$PREFIX/bin/systemctl"
 chmod +x "$PREFIX/bin/systemctl"
 
 # sharp WASM fallback (prebuilt native binaries don't load on Android)
