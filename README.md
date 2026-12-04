@@ -664,3 +664,37 @@ Updates tools that are already installed:
 MIT
 
 The Claw app's terminal libraries (`android/terminal-emulator`, `android/terminal-view`) come from [Termux](https://github.com/termux/termux-app) and are under the Apache License 2.0.
+
+
+## Email
+
+openclaw-android sends email via SMTP or Amazon SES.
+
+### Configure SMTP
+```yaml
+repo:
+  mail:
+    provider: smtp
+    host: smtp.gmail.com
+    port: 587
+    username: noreply@example.com
+    password: ${SMTP_PASSWORD}
+    tls: true
+    from: "openclaw-android <noreply@example.com>"
+```
+
+### Send email
+```java
+@Autowired private MailService mail;
+
+mail.send(Email.builder()
+    .to("user@example.com")
+    .subject("Welcome to openclaw-android!")
+    .template("welcome")
+    .model(Map.of("name", "John", "link", verifyUrl))
+    .build());
+```
+
+### Templates
+Thymeleaf templates in `src/main/resources/templates/email/`.
+Built-in templates: `welcome`, `reset-password`, `invite`, `weekly-digest`.
